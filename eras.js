@@ -19,14 +19,18 @@ function update_gui(){
 		eras_elm.appendChild(button);
 		let space = document.createTextNode(" ");
 		eras_elm.appendChild(space);
-	})
+	});
+	document.getElementById("correct").innerText = window.score;
+	document.getElementById("total").innerText = window.prisons_completed;
 }
 
 function on_choice(era){
 	let answer_status_elm = document.getElementById("prior_answer");
 	let current_prison = window.prison_names[window.prison_index];
+	window.prisons_completed += 1
 	if(window.prison_list[current_prison] === era){
 		answer_status_elm.innerText = `Correct. ${current_prison} is part of ${era}`;
+		window.score += 1
 	}
 	else{
 		answer_status_elm.innerText = `Incorrect. ${current_prison} is not part of ${era} (it is part of ${window.prison_list[current_prison]})`;
@@ -42,6 +46,9 @@ async function main(){
 	console.log(prison_list);
 	window.prison_names = Object.keys(prison_list);
 	window.prison_index = 0;
+
+	window.prisons_completed = 0;
+	window.score = 0
 
 	update_gui()
 
