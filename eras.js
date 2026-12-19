@@ -22,6 +22,7 @@ function update_gui(){
 	});
 	document.getElementById("correct").innerText = window.score;
 	document.getElementById("total").innerText = window.prisons_completed;
+	document.getElementById("precent").textContent = Math.floor(100*(window.score/window.prisons_completed)) || 0
 }
 
 function on_choice(era){
