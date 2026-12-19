@@ -33,7 +33,7 @@ function on_choice(era){
 	let eras_elm = document.getElementById("buttons");
 	eras_elm.innerHTML = "";
 
-	if(window.prisons_completed >= window.prison_names.length){
+	if(window.prisons_completed > window.prison_names.length){
 		eras_elm.innerHTML = `You have completed the prison eras quiz.<br>Final score: ${window.score}/${window.prisons_completed} (${Math.floor(100*(window.score/window.prisons_completed))}%)`;
 		document.getElementById("pa_parent").hidden = true;
 		document.getElementById("current_prison_parent").hidden = true;
